@@ -11,9 +11,9 @@ Dépendamment de l'erreur, on pourrait vouloir:
 # 3. Gestion des erreurs à partir du `StreamReader`
 - Quand le capteur devient déconnecté, la méthode `run` du `StreamReader` ajoutera `None` à la queue de log et enverra un objet de type `ExceptionMessage` (détails plus bas) avec le numéro du message.
 - Quand le capteur reçoit des données invalides ou corrompues 3 fois d'affilée, il entrera en mode "déconnecté" et ajoutera les même données qui viennent d'être décrites aux queues.
-- En cas d'un autre type d'erreur, les classes dérivées de `StreamReader` pourront envoyer leur propres objets `ExceptionMessage`.
+- En cas d'un autre type d'erreur, les classes dérivées de `StreamReader` pourront lever une erreur de type `SensorException` qui permettra en même temps d'envoyer le type d'exception.
 
-Il ne devrait pas y avoir de vérification d'erreur dans la classe `StreamReader` à part pour vérifier si le capteur est encore connecté (avec un masque sur le message d'erreur dans le cas ou un objet `ExceptionMessage` est retourné de `read_raw_data`).
+Il ne devrait pas y avoir de vérification d'erreur dans la classe `StreamReader` à part pour vérifier si le capteur est toujours connecté.
 
 # 4. Gestion des erreurs à partir du `DataConsumer`
 Quand le `DataConsumer` lit les données, il y a alors deux possibilités:
